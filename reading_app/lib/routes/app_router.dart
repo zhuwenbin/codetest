@@ -1,5 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:reading_app/presentation/pages/auth/change_password_page.dart';
+import 'package:reading_app/presentation/pages/auth/forgot_password_page.dart';
+import 'package:reading_app/presentation/pages/auth/login_page.dart';
+import 'package:reading_app/presentation/pages/auth/register_page.dart';
 import 'package:reading_app/presentation/pages/book_detail_page.dart';
 import 'package:reading_app/presentation/pages/category_page.dart';
 import 'package:reading_app/presentation/pages/home_page.dart';
@@ -15,6 +19,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/',
         name: 'splash',
         builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        path: '/login',
+        name: 'login',
+        builder: (context, state) => const LoginPage(),
+      ),
+      GoRoute(
+        path: '/register',
+        name: 'register',
+        builder: (context, state) => const RegisterPage(),
+      ),
+      GoRoute(
+        path: '/forgot-password',
+        name: 'forgot_password',
+        builder: (context, state) => const ForgotPasswordPage(),
+      ),
+      GoRoute(
+        path: '/change-password',
+        name: 'change_password',
+        builder: (context, state) => const ChangePasswordPage(),
       ),
       GoRoute(
         path: '/home',

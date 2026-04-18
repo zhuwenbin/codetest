@@ -1,15 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:reading_app/data/datasources/remote/book_api_service.dart';
-import 'package:reading_app/data/datasources/remote/dio_client.dart';
 import 'package:reading_app/data/models/book_model.dart';
 import 'package:reading_app/data/models/chapter_model.dart';
 import 'package:reading_app/data/models/category_model.dart';
 import 'package:reading_app/data/repositories/book_repository_impl.dart';
 import 'package:reading_app/domain/repositories/book_repository.dart';
-
-final dioClientProvider = Provider<DioClient>((ref) {
-  return DioClient();
-});
+import 'common_providers.dart';
 
 final bookApiServiceProvider = Provider<BookApiService>((ref) {
   final dioClient = ref.watch(dioClientProvider);
